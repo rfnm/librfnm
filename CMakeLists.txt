@@ -115,8 +115,10 @@ function(configure_rfnm_target target)
         target_compile_definitions(${target} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
     endif ()
 
-    # Link to spdlog
-    target_link_libraries(${target} PRIVATE spdlog::spdlog $<$<BOOL:${MINGW}>:ws2_32 iphlpapi>)
+    # Link to spdlog. The MinGW socket libs must be ONE quoted argument with a ';'
+    # separator: unquoted, CMake splits on the space before evaluating the genex, and
+    # the halves ("$<0:ws2_32", "iphlpapi>") reach the linker verbatim on every platform.
+    target_link_libraries(${target} PRIVATE spdlog::spdlog "$<$<BOOL:${MINGW}>:ws2_32;iphlpapi>")
 
     # Link to libusb
     target_link_libraries(${target} PRIVATE PkgConfig::libusb)
