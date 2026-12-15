@@ -2,6 +2,7 @@
 #include "../core/timebase.h"
 #include <librfnm/rfnm_fw_api.h>
 #include <spdlog/spdlog.h>
+#include <cstring>
 
 using namespace rfnm;
 
